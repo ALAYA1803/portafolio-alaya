@@ -288,7 +288,8 @@ function buildRoom(scene) {
   frame.add(mesh(new THREE.PlaneGeometry(1.48, 1.48),
     new THREE.MeshStandardMaterial({ map: art, emissiveMap: art, emissive: 0xffffff, emissiveIntensity: 0.5, roughness: 0.7 }),
     { z: 0.072, cast: false }));
-  add(frame, "cuadro", "Un cuadro especial · Vane y Rodri");
+  add(frame, "cuadro", "");
+  frame.userData.secret = true; // easter egg: no se resalta ni muestra etiqueta
 
   const mineguard = new THREE.Group();
   mineguard.position.set(-4.35, 3.36, 1.1);
@@ -422,7 +423,7 @@ function buildRoom(scene) {
   plane.rotation.set(0.1, 0.8, 0.05);
   add(plane, "contacto", "Escríbeme");
 
-  return { parts, interactive, windowGlass, sky, shadeMat, bulb, ledMat, ledLight, rackLeds, leaves, plane };
+  return { parts, interactive, windowGlass, sky, shadeMat, bulb, ledMat, ledLight, rackLeds, leaves, plane, picture: frame };
 }
 
 /* =========================================================================
@@ -535,7 +536,8 @@ export function createStudio(canvas, { onSelect = () => {}, onHover = () => {}, 
   }
   canvas.addEventListener("pointermove", (e) => {
     setNdc(e);
-    const h = pick();
+    const hit = pick();
+    const h = hit && hit.userData.secret ? null : hit; // el cuadro no se delata al pasar el cursor
     if (h !== hovered) {
       hovered = h;
       canvas.style.cursor = h ? "pointer" : "";
@@ -548,6 +550,59 @@ export function createStudio(canvas, { onSelect = () => {}, onHover = () => {}, 
     const h = pick();
     if (h) onSelect(h.userData.key, { x: e.clientX, y: e.clientY });
   });
+
+  /* --- Easter egg: corazones rojos que salen del borde de arriba del cuadro --- */
+  // Son planos dentro del cuadro, así que siguen su misma orientación en la pared.
+  const heartGeo = (() => {
+    const s = new THREE.Shape();
+    s.moveTo(5, 5);
+    s.bezierCurveTo(5, 5, 4, 0, 0, 0);
+    s.bezierCurveTo(-6, 0, -6, 7, -6, 7);
+    s.bezierCurveTo(-6, 11, -3, 15.4, 5, 19);
+    s.bezierCurveTo(12, 15.4, 16, 11, 16, 7);
+    s.bezierCurveTo(16, 7, 16, 0, 10, 0);
+    s.bezierCurveTo(7, 0, 5, 5, 5, 5);
+    const g = new THREE.ShapeGeometry(s, 10);
+    g.translate(-5, -9.5, 0);
+    g.scale(1 / 21, -1 / 21, 1); // ~1 unidad de ancho, con la punta hacia abajo
+    return g;
+  })();
+  const heartMat = new THREE.MeshBasicMaterial({ color: 0xb8230a, side: THREE.DoubleSide, transparent: true, depthWrite: false, toneMapped: false });
+  const hearts = [];
+  function burstHearts() {
+    const now = performance.now();
+    const n = reduceMotion ? 6 : 14;
+    for (let i = 0; i < n; i++) {
+      const m = new THREE.Mesh(heartGeo, heartMat.clone());
+      m.userData = {
+        t0: now + i * 95 + Math.random() * 120,
+        life: 1600 + Math.random() * 900,
+        x: (Math.random() * 2 - 1) * 0.8,
+        rise: 0.9 + Math.random() * 1.0,
+        size: 0.22 + Math.random() * 0.14,
+        sway: Math.random() * Math.PI * 2,
+        swayAmp: 0.04 + Math.random() * 0.08,
+      };
+      m.position.set(m.userData.x, 0.98, 0.08);
+      m.scale.setScalar(0.0001);
+      m.material.opacity = 0;
+      room.picture.add(m);
+      hearts.push(m);
+    }
+  }
+  function updateHearts(now) {
+    for (let i = hearts.length - 1; i >= 0; i--) {
+      const m = hearts[i], u = m.userData;
+      const k = (now - u.t0) / u.life;
+      if (k < 0) continue;
+      if (k >= 1) { room.picture.remove(m); m.material.dispose(); hearts.splice(i, 1); continue; }
+      const pop = Math.min(1, k / 0.14);
+      m.scale.setScalar(u.size * easeOutBack(pop));
+      m.position.set(u.x + Math.sin(u.sway + k * 6) * u.swayAmp, 1.0 + k * u.rise, 0.08 + k * 0.1);
+      m.rotation.z = Math.sin(u.sway + k * 5) * 0.22;
+      m.material.opacity = k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4;
+    }
+  }
 
   /* --- Intro: las piezas caen en orden con un rebote leve --- */
   const t0 = performance.now();
@@ -607,6 +662,8 @@ export function createStudio(canvas, { onSelect = () => {}, onHover = () => {}, 
       room.plane.rotation.z = 0.05 + Math.sin(t / 900) * 0.08;
     }
 
+    if (hearts.length) updateHearts(performance.now());
+
     const moving = intro || room.parts.some((p) => Math.abs((p === hovered ? 1 : 0) - p.userData.hover) > 0.005);
     if (moving || shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
     renderer.render(scene, camera);
@@ -617,7 +674,7 @@ export function createStudio(canvas, { onSelect = () => {}, onHover = () => {}, 
   resize();
   loop();
 
-  return { setTheme, resize, dispose() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); } };
+  return { setTheme, resize, hearts: burstHearts, dispose() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); } };
 }
 
 // API global para el script principal (script clásico, sin módulos)
