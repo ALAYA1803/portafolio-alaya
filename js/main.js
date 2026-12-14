@@ -15,6 +15,9 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // Traduce textos armados aquí (js/i18n.js); sin ese archivo quedan en español
+  const L = (s) => (window.I18N ? window.I18N.t(s) : s);
+
   let studio = null; // instancia de la escena 3D cuando esté lista
   let avatar = null; // avatar 3D de la sección Contacto
 
@@ -251,8 +254,8 @@
     } finally { clearTimeout(timer); }
   }
 
-  const rtf = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
   function hace(iso) {
+    const rtf = new Intl.RelativeTimeFormat(root.lang === "en" ? "en" : "es", { numeric: "auto" });
     const days = Math.round((new Date(iso) - Date.now()) / 86400000);
     if (Math.abs(days) < 7) return rtf.format(days, "day");
     if (Math.abs(days) < 60) return rtf.format(Math.round(days / 7), "week");
@@ -337,8 +340,8 @@
   // Etiqueta flotante: "SIVET · gestión..." + acción
   function onHover(info, p) {
     if (!info) { tip.classList.remove("is-on"); return; }
-    const [title, sub] = info.label.split(" · ");
-    const action = TITLES[info.key] ? "Clic para abrir" : info.key === "lampara" ? "Clic para cambiar" : "Clic para ir";
+    const [title, sub] = L(info.label).split(" · ");
+    const action = L(TITLES[info.key] ? "Clic para abrir" : info.key === "lampara" ? "Clic para cambiar" : "Clic para ir");
     tip.innerHTML = `<b>${title}</b><small>${sub ? sub + " · " : ""}${action}</small>`;
     tip.style.setProperty("--x", `${p.x + 18}px`);
     tip.style.setProperty("--y", `${p.y + 18}px`);
@@ -691,4 +694,27 @@
 
   /* ---------- 8. Año ---------------------------------------------------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  /* ---------- 9. Menú de CV (español / inglés) ------------------------- */
+  // Un solo menú abierto a la vez; se cierra al elegir, al hacer clic fuera o con Esc.
+  const cvMenus = $$("[data-cvmenu]");
+  cvMenus.forEach((m) => m.addEventListener("toggle", () => {
+    if (m.open) cvMenus.forEach((o) => o !== m && (o.open = false));
+  }));
+  document.addEventListener("click", (e) => {
+    cvMenus.forEach((m) => {
+      if (!m.open) return;
+      if (!m.contains(e.target) || e.target.closest(".cvmenu__list a")) m.open = false;
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    cvMenus.forEach((m) => { if (m.open) { m.open = false; m.querySelector("summary").focus(); } });
+  });
+
+  /* ---------- 10. Cambio de idioma ------------------------------------- */
+  // Las fechas relativas de GitHub ("hace 3 días") se vuelven a armar en el idioma nuevo.
+  document.addEventListener("langchange", () => {
+    if (win.open && winBody.querySelector("[data-gh]")) loadGitHub(winBody);
+  });
 })();

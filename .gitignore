@@ -20,8 +20,12 @@ img/logo/
 
 # CV con foto (la web enlaza el CV sin foto)
 refrencias/CV_Rodrigo-Alaya foto.pdf
+refrencias/CV_Rodrigo-Alaya_anterior.pdf
 
 # Sistema
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Fuente del CV (HTML para regenerar los PDF de refrencias/)
+src/cv/

@@ -840,3 +840,42 @@ img.is-loading { color: transparent; }
   .gh-lang__bar span, .gh.is-loaded .gh-langs li, .gh.is-loaded .gh-recent li { animation: none; }
 }
 .badge--new { color: var(--accent-ink); background: var(--accent); }
+
+/* ---------- 22. Idioma y menú de CV ------------------------------------ */
+.i18n-pending body { opacity: 0; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 2px; height: 2.4rem; padding: 0 0.3rem;
+  border: 0; border-radius: 999px; background: var(--line); color: var(--muted);
+  font: 600 var(--step--1) / 1 var(--font-body); cursor: pointer;
+}
+.lang-btn span { padding: 0.42rem 0.5rem; border-radius: 999px; transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+.lang-btn:hover { color: var(--text); }
+.lang-btn:active { transform: scale(0.94); }
+.lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html[lang="es"] .lang-btn [data-l="es"],
+html[lang="en"] .lang-btn [data-l="en"] { background: var(--accent); color: var(--accent-ink); }
+
+.cvmenu { position: relative; }
+.cvmenu > summary { list-style: none; cursor: pointer; }
+.cvmenu > summary::-webkit-details-marker { display: none; }
+.cvmenu__list {
+  position: absolute; z-index: 5; top: calc(100% + 0.45rem); left: 0; min-width: max(100%, 11rem);
+  display: grid; gap: 2px; padding: 0.35rem;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); box-shadow: var(--shadow);
+}
+.cvmenu[open] .cvmenu__list { animation: cv-in 0.24s var(--ease-out); }
+.cvmenu__list a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 0.8rem; border-radius: 10px; color: var(--text);
+  font-weight: 600; font-size: var(--step--1); text-decoration: none; white-space: nowrap;
+  transition: background-color 0.2s var(--ease-out);
+}
+.cvmenu__list a:hover, .cvmenu__list a:focus-visible { background: var(--surface); outline: none; }
+.cvmenu__list small { color: var(--muted); font-size: 0.75em; font-weight: 600; letter-spacing: 0.06em; }
+.dock .cvmenu__list { top: auto; bottom: calc(100% + 0.75rem); left: 50%; transform: translateX(-50%); }
+.dock .cvmenu[open] .cvmenu__list { animation-name: cv-up; }
+@keyframes cv-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes cv-up { from { opacity: 0; transform: translate(-50%, 6px) scale(0.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .cvmenu[open] .cvmenu__list, .dock .cvmenu[open] .cvmenu__list { animation: none; }
+}

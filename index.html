@@ -11,6 +11,15 @@
       var t = localStorage.getItem("theme") || "dark";
       document.documentElement.dataset.theme = t;
       document.documentElement.classList.add("js");
+      // Idioma: si toca inglés, se oculta un instante mientras js/i18n.js traduce
+      var l = new URLSearchParams(location.search).get("lang");
+      try { l = l || localStorage.getItem("lang"); } catch (e) {}
+      l = l || ((navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+      if (l === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("i18n-pending");
+        setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 2500);
+      }
     })();
   </script>
   <link rel="icon" href="assets/LOGOS/Logo-negro.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
@@ -49,6 +58,7 @@
       <a href="#certificaciones">Certificaciones</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <button class="lang-btn" type="button" data-lang-toggle aria-label="Switch to English"><span data-l="es" lang="es">ES</span><span data-l="en" lang="en">EN</span></button>
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar a modo claro">
       <svg class="ic ic--sun"><use href="#i-sun"/></svg>
       <svg class="ic ic--moon"><use href="#i-moon"/></svg>
@@ -642,7 +652,13 @@
         <a class="contact__mail" href="mailto:rodrigoalaya_2004@hotmail.com"><svg class="ic"><use href="#i-mail"/></svg>rodrigoalaya_2004@hotmail.com</a>
         <div class="contact__links actions">
           <button class="btn btn--solid" type="button" data-copy="rodrigoalaya_2004@hotmail.com" data-copy-label="Correo copiado"><svg class="ic"><use href="#i-copy"/></svg>Copiar correo</button>
-          <a class="btn btn--ghost" href="refrencias/CV_Rodrigo-Alaya.pdf" download><svg class="ic"><use href="#i-download"/></svg>Descargar CV</a>
+          <details class="cvmenu" data-cvmenu>
+            <summary class="btn btn--ghost"><svg class="ic"><use href="#i-download"/></svg>Descargar CV</summary>
+            <div class="cvmenu__list">
+              <a href="refrencias/CV_Rodrigo-Alaya.pdf" download lang="es">Español <small>PDF</small></a>
+              <a href="refrencias/CV_Rodrigo-Alaya_EN.pdf" download lang="en">English <small>PDF</small></a>
+            </div>
+          </details>
           <a class="btn btn--ghost" href="https://github.com/ALAYA1803" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a>
           <a class="btn btn--ghost" href="https://www.linkedin.com/in/rodrigo-alaya-0881022b5/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</a>
         </div>
@@ -659,7 +675,13 @@
   <!-- Dock de acción rápida: aparece al bajar del hero y se oculta en Contacto -->
   <div class="dock" data-dock aria-label="Acciones rápidas" role="toolbar">
     <button type="button" class="dock__btn" data-copy="rodrigoalaya_2004@hotmail.com" data-copy-label="Correo copiado"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar correo</span></button>
-    <a class="dock__btn" href="refrencias/CV_Rodrigo-Alaya.pdf" download><svg class="ic"><use href="#i-download"/></svg><span>CV</span></a>
+    <details class="cvmenu" data-cvmenu>
+      <summary class="dock__btn" aria-label="Descargar CV"><svg class="ic"><use href="#i-download"/></svg><span>CV</span></summary>
+      <div class="cvmenu__list">
+        <a href="refrencias/CV_Rodrigo-Alaya.pdf" download lang="es">Español <small>PDF</small></a>
+        <a href="refrencias/CV_Rodrigo-Alaya_EN.pdf" download lang="en">English <small>PDF</small></a>
+      </div>
+    </details>
     <a class="dock__btn" href="https://github.com/ALAYA1803" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg><span>GitHub</span></a>
     <a class="dock__btn" href="https://www.linkedin.com/in/rodrigo-alaya-0881022b5/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a>
     <a class="dock__btn dock__btn--main" href="#contacto"><span>Hablemos</span></a>
@@ -731,7 +753,7 @@
       <div class="gh__read">
         <h5>Lo que dice mi GitHub de mí</h5>
         <ul>
-          <li><b>Separo bien las capas.</b> Casi todos mis productos tienen un repositorio para el cliente y otro para la API: <code>sivet-app</code> y <code>sivet-backend</code>, <code>prezto-app</code> y <code>prezto-back</code>, <code>front-splieasy</code> y <code>back-spliteasy</code>, <code>front-bikeshare</code> y <code>BIKESHARE-API-MONOLITIC</code>.</li>
+          <li><b>Separo bien las capas.</b> Casi todos mis productos tienen un repositorio para el cliente y otro para la API: <code>sivet-app</code> + <code>sivet-backend</code>, <code>prezto-app</code> + <code>prezto-back</code>, <code>front-splieasy</code> + <code>back-spliteasy</code>, <code>front-bikeshare</code> + <code>BIKESHARE-API-MONOLITIC</code>.</li>
           <li><b>Trabajo en equipo con pull requests.</b> Tengo el logro Pull Shark ×3 por PR fusionados, además de YOLO y Quickdraw. Muchos proyectos viven en organizaciones de equipo como Vertex (MineGuard), EasyHouse-Finanzas, upc-si657-bikeshare y Xplora (TripMatch).</li>
           <li><b>Publico lo que hago.</b> Mis landings (Cuatro Mineros, MineGuard, Meca Paws) están desplegadas con GitHub Pages; las APIs, en Render o Azure, y los frontends, en Netlify.</li>
           <li><b>Toco muchos lenguajes, con criterio.</b> TypeScript y Angular para web, Kotlin para Android y backend, Java con Spring Boot y C# con .NET para APIs, y SQL en PostgreSQL, MySQL y MongoDB.</li>
@@ -934,6 +956,7 @@
     </div>
   </template>
 
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
   <!-- La escena 3D se carga al final, sin bloquear el contenido -->
   <script src="js/scene.js" defer></script>
