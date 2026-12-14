@@ -335,23 +335,84 @@
     if (key === "trayectoria") return $("#experiencia").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     if (key === "contacto") return $("#contacto").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     if (key === "lampara") return toggleTheme();
+    if (key === "cuadro") return loveClick(point);
+  }
+
+  /* ---------- 6b. El cuadro: 10 clics y aparece un corazón ------------- */
+  // Los clics cuentan si van seguidos (menos de 4 s entre uno y otro).
+  let loveN = 0, loveT = 0, loveBusy = false;
+  function loveClick(point) {
+    const now = performance.now();
+    loveN = now - loveT < 4000 ? loveN + 1 : 1;
+    loveT = now;
+    if (loveN >= 10 && !loveBusy) { loveN = 0; showHeart(point); }
+  }
+  const HEART = "M12 21.2 10.6 20C5.4 15.3 2 12.2 2 8.4 2 5.3 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.3 22 8.4c0 3.8-3.4 6.9-8.6 11.6L12 21.2Z";
+  function showHeart(point) {
+    loveBusy = true;
+    const r = canvas.getBoundingClientRect();
+    const x = point ? point.x : r.left + r.width / 2;
+    const y = point ? point.y : r.top + r.height / 2;
+    const box = document.createElement("div");
+    box.className = "love";
+    box.setAttribute("aria-hidden", "true");
+    box.style.setProperty("--x", x + "px");
+    box.style.setProperty("--y", y + "px");
+    let bits = '<i class="love__glow"></i><i class="love__ring"></i><i class="love__ring love__ring--2"></i>';
+    // Corazón principal: degradado, brillo y contorno suave
+    bits += '<svg class="love__heart" viewBox="0 0 24 24"><defs>' +
+      '<linearGradient id="love-g" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset="0.55" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9184a"/></linearGradient>' +
+      '<radialGradient id="love-s" cx="0.32" cy="0.28" r="0.35"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '</defs><path d="' + HEART + '" fill="url(#love-g)"/><path d="' + HEART + '" fill="url(#love-s)"/>' +
+      '<path d="' + HEART + '" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="0.4"/></svg>';
+    // Corazoncitos y destellos que salen en todas direcciones
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 + Math.random() * 0.3;
+      const d = 90 + Math.random() * 90;
+      const sparkle = i % 3 === 2;
+      bits += '<i class="love__bit' + (sparkle ? " love__bit--spark" : "") + '" style="--dx:' + (Math.cos(a) * d).toFixed(1) +
+        'px;--dy:' + (Math.sin(a) * d - 40).toFixed(1) + 'px;--r:' + Math.round(Math.random() * 60 - 30) +
+        'deg;--s:' + (0.5 + Math.random() * 0.6).toFixed(2) + ';--d:' + Math.round(380 + Math.random() * 260) + 'ms">' +
+        (sparkle ? "" : '<svg viewBox="0 0 24 24"><path d="' + HEART + '"/></svg>') + "</i>";
+    }
+    box.innerHTML = bits;
+    document.body.append(box);
+    // Se quita al terminar la animación del corazón (con un respaldo por si no corre)
+    const done = () => { if (!box.isConnected) return; box.remove(); loveBusy = false; };
+    box.querySelector(".love__heart").addEventListener("animationend", done);
+    setTimeout(done, 6000);
   }
 
   // Etiqueta flotante: "SIVET · gestión..." + acción
   function onHover(info, p) {
     if (!info) { tip.classList.remove("is-on"); return; }
     const [title, sub] = L(info.label).split(" · ");
-    const action = L(TITLES[info.key] ? "Clic para abrir" : info.key === "lampara" ? "Clic para cambiar" : "Clic para ir");
+    const action = L(TITLES[info.key] ? "Clic para abrir" : info.key === "lampara" ? "Clic para cambiar" : info.key === "cuadro" ? "Dale unos clics" : "Clic para ir");
     tip.innerHTML = `<b>${title}</b><small>${sub ? sub + " · " : ""}${action}</small>`;
     tip.style.setProperty("--x", `${p.x + 18}px`);
     tip.style.setProperty("--y", `${p.y + 18}px`);
     tip.classList.add("is-on");
   }
 
+  // Dónde termina el texto del hero (px desde el borde izquierdo del canvas)
+  function heroTextEdge() {
+    const c = canvas.getBoundingClientRect();
+    const range = document.createRange();
+    let right = 0;
+    $$(".hero__copy > *").forEach((el) => {
+      range.selectNodeContents(el);
+      right = Math.max(right, range.getBoundingClientRect().right);
+    });
+    return right ? right - c.left + 32 : c.width * 0.4;
+  }
+
   function startStudio() {
     if (studio || !window.Studio || !canvas) return;
     try {
-      studio = window.Studio.create(canvas, { onSelect, onHover, theme: root.dataset.theme });
+      studio = window.Studio.create(canvas, { onSelect, onHover, theme: root.dataset.theme, textEdge: heroTextEdge });
+      // Al cargar las fuentes o cambiar de idioma el texto cambia de ancho: reencuadrar
+      if (document.fonts) document.fonts.ready.then(() => studio && studio.resize());
+      document.addEventListener("langchange", () => studio && studio.resize());
       requestAnimationFrame(() => canvas.classList.add("is-ready"));
     } catch (err) {
       // Sin WebGL: el contenido sigue completo debajo; quitamos la pista.

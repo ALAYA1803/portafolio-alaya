@@ -468,8 +468,8 @@ code { font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 4px; background: 
 @media (max-width: 600px) { .nav__brand > span:not(.logo) { display: none; } }
 
 /* ---------- 12. Contacto con el avatar voxel --------------------------- */
-.contact__grid { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: var(--gap); }
-.contact__avatar { position: relative; aspect-ratio: 1 / 1; max-height: 620px; }
+.contact__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap); }
+.contact__avatar { position: relative; aspect-ratio: 1 / 1; max-height: min(720px, 80svh); }
 .contact__avatar canvas {
   width: 100%; height: 100%; display: block; touch-action: pan-y;
   opacity: 0; transform: translateY(30px) scale(0.96);
@@ -478,7 +478,7 @@ code { font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 4px; background: 
 .contact__avatar canvas.is-ready { opacity: 1; transform: none; }
 @media (max-width: 900px) {
   .contact__grid { grid-template-columns: 1fr; }
-  .contact__avatar { max-width: 460px; width: 100%; margin-inline: auto; }
+  .contact__avatar { max-width: 520px; width: 100%; margin-inline: auto; }
 }
 .contact__grid .contact__mail { font-size: clamp(1.15rem, 0.85rem + 1.1vw, 1.75rem); overflow-wrap: normal; word-break: normal; }
 @media (max-width: 480px) { .contact__grid .contact__mail { overflow-wrap: anywhere; } }
@@ -879,3 +879,85 @@ html[lang="en"] .lang-btn [data-l="en"] { background: var(--accent); color: var(
 @media (prefers-reduced-motion: reduce) {
   .cvmenu[open] .cvmenu__list, .dock .cvmenu[open] .cvmenu__list { animation: none; }
 }
+
+/* ---------- 23. Laptops con poca altura (13", zoom al 125 %) ------------ */
+/* El texto del hero se achica con la altura para que todo quepa en una pantalla */
+@media (min-width: 901px) and (max-height: 780px) {
+  .hero__copy { padding-block: clamp(4.5rem, 13svh, 6rem) 1.5rem; }
+  .hero__loc { margin-bottom: 0.5rem; }
+  .hero__name { font-size: clamp(2.6rem, 11svh, 5.2rem); }
+  .hero__role { margin-top: 0.7rem; }
+  .hero__lead { margin-top: 0.5rem; }
+  .hero__hint { margin-top: 0.9rem; }
+  .hero__actions { margin-top: 1rem; }
+  .contact { padding-top: clamp(4rem, 12svh, 7rem); }
+}
+@media (min-width: 901px) and (max-height: 560px) {
+  .hero__lead { font-size: var(--step--1); }
+}
+
+/* ---------- 24. Corazón del cuadro ------------------------------------- */
+.love {
+  position: fixed; left: var(--x); top: var(--y); z-index: 80; width: 0; height: 0;
+  pointer-events: none;
+}
+.love > * { position: absolute; left: 0; top: 0; }
+.love__heart {
+  width: 150px; height: 150px; margin: -75px 0 0 -75px;
+  filter: drop-shadow(0 10px 24px rgba(201, 24, 74, 0.55));
+  transform-origin: 50% 55%;
+  animation: love-heart 3.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.love__glow {
+  width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 77, 109, 0.45), rgba(255, 143, 163, 0.18) 55%, transparent);
+  animation: love-glow 3.2s ease-out both;
+}
+.love__ring {
+  width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  border: 2px solid rgba(255, 143, 163, 0.8);
+  animation: love-ring 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+.love__ring--2 { animation-delay: 0.75s; }
+.love__bit {
+  width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  animation: love-bit 1.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+}
+.love__bit svg { width: 100%; height: 100%; fill: #ff6b86; filter: drop-shadow(0 2px 6px rgba(201, 24, 74, 0.45)); }
+.love__bit--spark {
+  width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  background: radial-gradient(circle, #fff 0 22%, #ffd6de 40%, transparent 70%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+@keyframes love-heart {
+  0% { opacity: 0; transform: scale(0.2) rotate(-14deg); }
+  12% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+  20% { transform: scale(0.94) rotate(-1deg); }
+  28% { transform: scale(1.1) rotate(0); }
+  36% { transform: scale(0.98); }
+  44% { transform: scale(1.06); }
+  54% { transform: scale(1); }
+  78% { opacity: 1; transform: translateY(-10px) scale(1); }
+  100% { opacity: 0; transform: translateY(-90px) scale(0.82); }
+}
+@keyframes love-glow {
+  0% { opacity: 0; transform: scale(0.4); }
+  18% { opacity: 1; transform: scale(1.05); }
+  70% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.15); }
+}
+@keyframes love-ring {
+  0% { opacity: 0.9; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+@keyframes love-bit {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.2) rotate(0); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--s)) rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .love__ring, .love__bit { display: none; }
+  .love__heart { animation: love-fade 1.8s ease both; }
+  .love__glow { animation: love-fade 1.8s ease both; }
+}
+@keyframes love-fade { 0%, 100% { opacity: 0; } 25%, 75% { opacity: 1; } }

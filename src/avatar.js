@@ -89,7 +89,7 @@ export async function createAvatar(canvas, glb, { theme = "dark" } = {}) {
   }
 
   // Encuadre con aire arriba: el salto y la vuelta nunca se salen del canvas.
-  const TOP = H * 1.3, BOTTOM = -H * 0.04;
+  const TOP = H * 1.22, BOTTOM = -H * 0.16; // aire para los saltos y para el borde delantero de la base
   const target = new THREE.Vector3(0, (TOP + BOTTOM) / 2, 0);
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -97,7 +97,7 @@ export async function createAvatar(canvas, glb, { theme = "dark" } = {}) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const fit = ((TOP - BOTTOM) / 2) / Math.tan((camera.fov * Math.PI) / 360);
-    const d = fit * 1.05 * (camera.aspect < 0.85 ? 0.85 / camera.aspect : 1);
+    const d = fit * (camera.aspect < 0.85 ? 0.85 / camera.aspect : 1);
     camera.position.set(0, target.y + H * 0.12, d);
     camera.lookAt(target);
     camera.updateProjectionMatrix();

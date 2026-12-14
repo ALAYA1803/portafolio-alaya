@@ -4,7 +4,8 @@
    Una habitación isométrica de "arcilla" con los objetos de mi trabajo:
    el monitor muestra SIVET, la laptop tiene mi fondo de pantalla (abre "Sobre mí"), el casco y
    la placa ESP32 son MineGuard, el teléfono es Prezto, el servidor es el
-   backend de Split Easy y la planta es Greeni. Al pasar el cursor el objeto
+   backend de Split Easy, la planta grande es PlantSync, la chica es Greeni
+   y el teclado 50 % (negro, con la V roja) es Meca Paws. Al pasar el cursor el objeto
    se eleva; al hacer clic se abre su ficha. La lámpara cambia día/noche.
 
    Se compila con esbuild a un script clásico (js/scene.js) para que
@@ -182,12 +183,45 @@ function buildRoom(scene) {
       g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(70, 120 + i * 64, 54, 7);
     }
   });
+  // A la derecha del teclado, lejos de la laptop para que se vea entero
   const phone = new THREE.Group();
-  phone.position.set(-0.2, 2.69, -2.95);
-  phone.rotation.set(0, -0.5, 0);
+  phone.position.set(2.05, 2.69, -3.1);
+  phone.rotation.set(0, -0.32, 0);
   phone.add(mesh(rbox(0.42, 0.05, 0.82, 0.04), mat(0x15171c), { y: 0.025 }));
   phone.add(mesh(new THREE.PlaneGeometry(0.36, 0.74), new THREE.MeshBasicMaterial({ map: prezto, toneMapped: false }), { y: 0.052, rx: -Math.PI / 2, cast: false }));
   add(phone, "prezto", "Prezto · marketplace P2P (Kotlin)");
+
+  /* --- Teclado 50 % con Meca Paws: negro, solo la V en rojo --- */
+  const kb = new THREE.Group();
+  kb.position.set(1.08, 2.69, -3.22);
+  kb.rotation.y = -0.06;
+  const U = 0.095, GAP = 0.014;          // paso de una tecla (1u) y separación
+  const keyMat = mat(0x1d1e23, { roughness: 0.6 });
+  const vMat = mat(0xe0283c, { roughness: 0.5, emissive: 0x5a0610, emissiveIntensity: 0.35 });
+  const keyGeo = new Map();              // una geometría por ancho de tecla
+  const keyOf = (w) => {
+    if (!keyGeo.has(w)) keyGeo.set(w, rbox(w * U - GAP, 0.045, U - GAP, 0.014, 1));
+    return keyGeo.get(w);
+  };
+  // Filas de 12.5u: Tab QWERTYUIOP Borrar / Bloq ASDFGHJKL Enter / Shift ZXCVBNM ,. Shift / fila de espacio
+  const rows = [
+    [1.5, "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", 1],
+    [1.75, "A", "S", "D", "F", "G", "H", "J", "K", "L", 1.75],
+    [2.25, "Z", "X", "C", "V", "B", "N", "M", ",", ".", 1.25],
+    [1.25, 1.25, 1.25, 6.25, 1.25, 1.25],
+  ];
+  const kbW = 12.5 * U, kbD = rows.length * U;
+  kb.add(mesh(rbox(kbW + 0.07, 0.06, kbD + 0.07, 0.025), mat(0x0d0e11, { roughness: 0.5 }), { y: 0.03 }));
+  rows.forEach((row, r) => {
+    let x = -kbW / 2;
+    const z = -kbD / 2 + (r + 0.5) * U;
+    row.forEach((k) => {
+      const w = typeof k === "number" ? k : 1;
+      kb.add(mesh(keyOf(w), k === "V" ? vMat : keyMat, { x: x + (w * U) / 2, y: 0.082, z, cast: false }));
+      x += w * U;
+    });
+  });
+  add(kb, "meca-paws", "Meca Paws · mecanografía con música");
 
   /* --- Libros (trayectoria) y taza --- */
   const books = new THREE.Group();
@@ -241,6 +275,20 @@ function buildRoom(scene) {
   shelf.add(mesh(rbox(1.2, 0.12, 3.8, 0.04), mat(C.desk), { x: -4.4, y: 3.3, z: 2.0 }));
   [0.6, 3.4].forEach((z) => shelf.add(mesh(new THREE.BoxGeometry(0.5, 0.4, 0.08), mat(C.metal), { x: -4.75, y: 3.06, z })));
   add(shelf);
+
+  /* --- Cuadro en la pared, sobre el estante: "Hora de Vane" --- */
+  // Marco de madera oscura, paspartú claro y la ilustración. La imagen tiene un
+  // poco de brillo propio para que se vea también en el modo noche.
+  const frame = new THREE.Group();
+  frame.position.set(-4.96, 4.95, 1.95);
+  frame.rotation.y = Math.PI / 2; // mira hacia el cuarto
+  const art = screenTexture(TEX.cuadro);
+  frame.add(mesh(rbox(1.92, 1.92, 0.09, 0.03), mat(0x2a1f1a, { roughness: 0.55 }), { z: 0.02 }));
+  frame.add(mesh(new THREE.PlaneGeometry(1.72, 1.72), mat(0xf3efe6, { roughness: 0.9 }), { z: 0.068, cast: false }));
+  frame.add(mesh(new THREE.PlaneGeometry(1.48, 1.48),
+    new THREE.MeshStandardMaterial({ map: art, emissiveMap: art, emissive: 0xffffff, emissiveIntensity: 0.5, roughness: 0.7 }),
+    { z: 0.072, cast: false }));
+  add(frame, "cuadro", "Un cuadro especial · Vane y Rodri");
 
   const mineguard = new THREE.Group();
   mineguard.position.set(-4.35, 3.36, 1.1);
@@ -380,7 +428,7 @@ function buildRoom(scene) {
 /* =========================================================================
    Estudio: cámara, luces, interacción, bucle
    ========================================================================= */
-export function createStudio(canvas, { onSelect = () => {}, onHover = () => {}, theme = "dark" } = {}) {
+export function createStudio(canvas, { onSelect = () => {}, onHover = () => {}, theme = "dark", textEdge = null } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.shadowMap.enabled = true;
@@ -445,13 +493,23 @@ export function createStudio(canvas, { onSelect = () => {}, onHover = () => {}, 
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     const aspect = w / h;
-    // encuadre: la habitación ocupa ~ 15 unidades; en pantallas angostas se aleja
-    // En escritorio la habitación se corre a la derecha (el texto va a la izquierda)
+    // encuadre: la habitación ocupa ~ 15 unidades; en pantallas angostas se aleja.
+    // En escritorio la habitación se centra en el espacio libre a la derecha del
+    // texto (textEdge = px donde termina el texto); si ese espacio es chico, como
+    // en laptops de 13", la cámara se aleja para que el cuarto quepa sin taparse.
     const wide = aspect >= 1.15;
-    const view = wide ? 7.6 : Math.max(7.0, 8.0 / aspect);
-    const shift = wide ? view * aspect * 0.34 : 0;
+    let view = wide ? 7.75 : Math.max(7.0, 8.0 / aspect);
+    let shift = 0;
+    if (wide) {
+      const ROOM_W = 15.2; // ancho visible del cuarto en unidades de cámara
+      const edge = Math.min(Math.max(textEdge ? textEdge() : w * 0.4, w * 0.25), w * 0.55);
+      const free = w - edge;
+      view = Math.max(view, (ROOM_W * h) / (2 * free));
+      shift = (edge + free / 2 - w / 2) * ((2 * view * aspect) / w);
+    }
     camera.left = -view * aspect - shift; camera.right = view * aspect - shift;
-    camera.top = view; camera.bottom = -view;
+    // el cuarto baja un poco para no quedar bajo la barra de navegación
+    camera.top = view * 1.05; camera.bottom = -view * 0.95;
     camera.updateProjectionMatrix();
     needsRender = true;
   }
@@ -559,7 +617,7 @@ export function createStudio(canvas, { onSelect = () => {}, onHover = () => {}, 
   resize();
   loop();
 
-  return { setTheme, dispose() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); } };
+  return { setTheme, resize, dispose() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); } };
 }
 
 // API global para el script principal (script clásico, sin módulos)
