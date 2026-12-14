@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rodrigo Alaya Cabrera · Ingeniero de Software</title>
+  <meta name="description" content="Rodrigo Alaya Cabrera, Ingeniero de Software Full-Stack en Lima. Proyectos reales: SIVET, TripMatch, MineGuard, Cuatro Mineros, Split Easy y Prezto." />
+  <meta name="theme-color" content="#121530" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || "dark";
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="icon" href="assets/LOGOS/Logo-negro.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="assets/LOGOS/logo-blanco.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- Iconos (trazos de Lucide) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Logo RA vectorizado desde assets/LOGOS/LOGO-NEGRO.png (también en assets/LOGOS/logo-ra.svg); toma el color del tema (currentColor) -->
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M4.04 4.65a.5.5 0 0 1 .61-.61l15.5 5.67a.5.5 0 0 1 .03.93l-6.17 2.6a1 1 0 0 0-.53.53l-2.6 6.17a.5.5 0 0 1-.93-.03z"/></symbol>
+  </svg>
+
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#top" aria-label="Rodrigo Alaya, inicio"><span class="logo" aria-hidden="true"><img class="logo__img logo__img--light" data-logo-src="assets/LOGOS/Logo-negro.svg" alt="" width="2048" height="2048" decoding="async" /><img class="logo__img logo__img--dark" data-logo-src="assets/LOGOS/logo-blanco.svg" alt="" width="2048" height="2048" decoding="async" /></span><span>Rodrigo Alaya</span></a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#stack">Stack</a>
+      <a href="#certificaciones">Certificaciones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar a modo claro">
+      <svg class="ic ic--sun"><use href="#i-sun"/></svg>
+      <svg class="ic ic--moon"><use href="#i-moon"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- ================= Hero: el estudio 3D ================= -->
+    <section class="hero" id="top">
+      <div class="hero__stage">
+        <canvas class="hero__canvas" data-studio aria-label="Estudio 3D interactivo con mis proyectos. También están listados abajo."></canvas>
+        <div class="hero__skeleton" aria-hidden="true"><i class="hsk hsk--wl"></i><i class="hsk hsk--wr"></i><i class="hsk hsk--floor"></i><span class="hsk__label">Armando el estudio…</span></div>
+        <div class="hero__tip" data-tip role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="hero__copy">
+        <p class="hero__loc">Lima, Perú</p>
+        <h1 class="hero__name" data-split-letters>Rodrigo Alaya Cabrera</h1>
+        <p class="hero__role">Ingeniero de Software · Full-Stack</p>
+        <p class="hero__lead">Construyo productos completos: web, móvil, backend e IoT, desplegados y funcionando. Este es mi estudio. Cada objeto es un proyecto.</p>
+        <p class="hero__hint"><svg class="ic"><use href="#i-cursor"/></svg>Pasa el cursor por el estudio y haz clic para abrir</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#proyectos">Ver proyectos</a>
+          <a class="btn btn--ghost" href="#contacto">Escríbeme</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Proyectos ================= -->
+    <section class="works" id="proyectos" aria-labelledby="works-title">
+      <div class="wrap">
+        <h2 class="h-section" id="works-title"><span>Proyectos</span></h2>
+
+        <ul class="grid" data-grid>
+          <li><button class="card card--featured" type="button" data-open="sivet">
+            <span class="card__img"><img src="img/sivet-dashboard.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">SIVET <span class="badge badge--live">Probado con usuarios reales</span></span>
+            <span class="card__desc">Sistema multi-tenant para clínicas veterinarias: pacientes, agenda, ventas y reportes.</span>
+            <span class="card__tags">Angular · Spring Boot · PostgreSQL</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="plantsync">
+            <span class="card__img"><img src="img/plantsync-dashboard.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">PlantSync <span class="badge badge--new">Lo más reciente</span></span>
+            <span class="card__desc">Cuidado de plantas con sensores IoT, análisis por foto, asistente con IA y medallas Web3. Web, API, landing y app.</span>
+            <span class="card__tags">Vue 3 · Spring Boot · Flutter · Gemini</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="mineguard">
+            <span class="card__img"><img src="img/mineguard-centro-control.jpg" alt="" width="1600" height="858" loading="lazy" /></span>
+            <span class="card__title">MineGuard <span class="badge">MVP completado</span></span>
+            <span class="card__desc">Prevención de colisiones en minería de tajo abierto con sensores IoT y alertas en tiempo real.</span>
+            <span class="card__tags">IoT · ESP32 · DDD · C4</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="split-easy">
+            <span class="card__img"><img src="img/spliteasy-landing.jpg" alt="" width="1600" height="762" loading="lazy" /></span>
+            <span class="card__title">Split Easy <span class="badge">MVP completado</span></span>
+            <span class="card__desc">Web y app móvil para dividir los gastos del hogar según el ingreso de cada miembro.</span>
+            <span class="card__tags">Angular · Spring Boot · Kotlin</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="easyhouse">
+            <span class="card__img"><img src="img/easyhouse-simulador.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">EasyHouse <span class="badge">MVP completado</span></span>
+            <span class="card__desc">Simulador de crédito hipotecario para inmobiliarias: método francés, Bono Techo Propio, VAN y TIR. Hice el frontend y el backend.</span>
+            <span class="card__tags">Angular · C# .NET · EF Core · SQL Server</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="bikeshare">
+            <span class="card__img"><img src="img/bikeshare-login.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">BikeShare <span class="badge">MVP completado</span></span>
+            <span class="card__desc">Alquiler de bicicletas entre personas, construido en microservicios y configurado en Azure.</span>
+            <span class="card__tags">Spring Cloud · Java 21 · Angular · Azure</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="tripmatch">
+            <span class="card__img"><img src="img/tripmatch-app.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">TripMatch <span class="badge">MVP completado</span></span>
+            <span class="card__desc">App que conecta viajeros con agencias de turismo locales: búsqueda, reservas, consultas y reseñas.</span>
+            <span class="card__tags">Flutter · Kotlin · C# .NET · MySQL</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="prezto">
+            <span class="card__img"><img src="img/prezto.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">Prezto</span>
+            <span class="card__desc">Marketplace P2P para alquilar herramientas, con pagos en garantía y puntaje de confianza.</span>
+            <span class="card__tags">Kotlin · Compose · PostGIS</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="cuatro-mineros">
+            <span class="card__img"><img src="img/cuatro-mineros-hero.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">Cuatro Mineros</span>
+            <span class="card__desc">Landing de un pisco de Ica contada con scroll, objetos 3D y animación.</span>
+            <span class="card__tags">GSAP · Lenis · Blender</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="novacode">
+            <span class="card__img"><img src="img/novacode.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">NovaCode</span>
+            <span class="card__desc">Landing para una consultora de software, con configurador de proyecto.</span>
+            <span class="card__tags">React · Vite · TypeScript</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="greeni">
+            <span class="card__img"><img src="img/greeni.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">Greeni</span>
+            <span class="card__desc">Startup de cuidado de plantas: diagnóstico, guías de cultivo y comunidad.</span>
+            <span class="card__tags">HTML · CSS · JavaScript</span>
+          </button></li>
+          <li><button class="card" type="button" data-open="meca-paws">
+            <span class="card__img"><img src="img/meca-paws.jpg" alt="" width="1440" height="900" loading="lazy" /></span>
+            <span class="card__title">Meca Paws</span>
+            <span class="card__desc">Practica mecanografía con la letra de la canción que estás escuchando.</span>
+            <span class="card__tags">JavaScript · YouTube API · LRCLIB</span>
+          </button></li>
+        </ul>
+
+        <ul class="also">
+          <li><b>Spatial Clustering Engine</b><span>Clustering DBSCAN sobre incidentes de seguridad urbana · Python</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Recorrido: scroll horizontal fijado ================= -->
+    <section class="story" id="recorrido" aria-labelledby="story-title" data-story>
+      <div class="story__pin">
+        <div class="story__head wrap">
+          <h2 class="h-section" id="story-title"><span>Del primer MVP a usuarios reales</span></h2>
+          <div class="story__bar" aria-hidden="true"><span data-story-bar></span></div>
+        </div>
+        <ol class="story__track" data-story-track>
+          <li class="chapter chapter--text">
+            <span class="chapter__year">2020</span>
+            <h3>Primero, contar historias</h3>
+            <p>En Move Now hice campañas y videos para marcas. Ahí aprendí a pensar primero en quién recibe el mensaje, y lo sigo aplicando a cada interfaz.</p>
+          </li>
+          <li class="chapter">
+            <figure class="chapter__img"><img src="img/spliteasy-landing.jpg" alt="" width="1600" height="762" loading="lazy" /></figure>
+            <span class="chapter__year">2025</span>
+            <h3>Productos de punta a punta</h3>
+            <p>Split Easy, EasyHouse y TripMatch: web, móvil y backend en el mismo ciclo, hasta completar cada MVP.</p>
+            <button class="chapter__link" type="button" data-open="easyhouse">Ver EasyHouse <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </li>
+          <li class="chapter">
+            <figure class="chapter__img"><img src="img/bikeshare-login.jpg" alt="" width="1440" height="900" loading="lazy" /></figure>
+            <span class="chapter__year">2025</span>
+            <h3>Dividir para escalar</h3>
+            <p>BikeShare pasó de monolito a microservicios con Spring Cloud, gateway y Eureka, configurado en Azure.</p>
+            <button class="chapter__link" type="button" data-open="bikeshare">Ver BikeShare <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </li>
+          <li class="chapter">
+            <figure class="chapter__img"><img src="img/sivet-dashboard.jpg" alt="" width="1440" height="900" loading="lazy" /></figure>
+            <span class="chapter__year">2026</span>
+            <h3>Usuarios reales</h3>
+            <p>SIVET llegó a producto terminado y se probó con usuarios reales: pacientes, agenda, ventas y reportes para clínicas veterinarias.</p>
+            <button class="chapter__link" type="button" data-open="sivet">Ver SIVET <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </li>
+          <li class="chapter">
+            <figure class="chapter__img"><img src="img/mineguard-centro-control.jpg" alt="" width="1600" height="858" loading="lazy" /></figure>
+            <span class="chapter__year">2026</span>
+            <h3>Software que toca el mundo físico</h3>
+            <p>MineGuard une nodos ESP32, un wearable y un centro de control para evitar colisiones en minería.</p>
+            <button class="chapter__link" type="button" data-open="mineguard">Ver MineGuard <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </li>
+          <li class="chapter">
+            <figure class="chapter__img"><img src="img/prezto.jpg" alt="" width="1440" height="900" loading="lazy" /></figure>
+            <span class="chapter__year">2026</span>
+            <h3>Mi propio producto</h3>
+            <p>Prezto, un marketplace para alquilar herramientas entre vecinos. Lo diseño, lo programo y lo dirijo.</p>
+            <button class="chapter__link" type="button" data-open="prezto">Ver Prezto <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </li>
+          <li class="chapter chapter--end">
+            <span class="chapter__year">Lo siguiente</span>
+            <h3>Tu proyecto.</h3>
+            <a class="btn btn--solid" href="#contacto">Hablemos <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Stack y arquitectura ================= -->
+    <section class="stack" id="stack" aria-labelledby="stack-title" data-stack>
+      <div class="wrap">
+        <div class="stack__head">
+          <h2 class="h-section" id="stack-title"><span>Stack y arquitectura</span></h2>
+          <p class="stack__lead" data-reveal>Así se conectan las piezas en lo que construyo. Elige un dominio y mira en qué capa vive y en qué proyectos lo usé.</p>
+        </div>
+        <div class="stack__body">
+          <div class="stack__tabs" role="tablist" aria-label="Dominios" data-reveal>
+            <button class="stab is-on" role="tab" type="button" aria-selected="true" data-domain="all"><span class="num">00</span>Todo</button>
+            <button class="stab" role="tab" type="button" aria-selected="false" data-domain="back"><span class="num">01</span>Backend</button>
+            <button class="stab" role="tab" type="button" aria-selected="false" data-domain="front"><span class="num">02</span>Frontend</button>
+            <button class="stab" role="tab" type="button" aria-selected="false" data-domain="mobile"><span class="num">03</span>Mobile</button>
+            <button class="stab" role="tab" type="button" aria-selected="false" data-domain="iot"><span class="num">04</span>IoT</button>
+            <button class="stab" role="tab" type="button" aria-selected="false" data-domain="cloud"><span class="num">05</span>Cloud y datos</button>
+          </div>
+          <!-- Diagrama por capas: cliente → API → servicios → datos → infraestructura -->
+          <div class="arch" data-reveal>
+            <div class="arch__layer" data-layer="client">
+              <span class="arch__name">Clientes</span>
+              <ul>
+                <li data-d="front" data-p="sivet easyhouse bikeshare">Angular 19–20</li>
+                <li data-d="front" data-p="plantsync">Vue 3 · TypeScript</li>
+                <li data-d="front" data-p="cuatro-mineros novacode">HTML · CSS · JS · GSAP</li>
+                <li data-d="front">Three.js · este portafolio</li>
+                <li data-d="mobile" data-p="prezto">Kotlin · Jetpack Compose</li>
+                <li data-d="mobile" data-p="tripmatch plantsync">Flutter</li>
+                <li data-d="iot" data-p="mineguard">ESP32 · sensores</li>
+              </ul>
+            </div>
+            <div class="arch__link" aria-hidden="true"><i></i></div>
+            <div class="arch__layer" data-layer="api">
+              <span class="arch__name">API y seguridad</span>
+              <ul>
+                <li data-d="back" data-p="bikeshare">Spring Cloud Gateway · Eureka</li>
+                <li data-d="back" data-p="sivet plantsync">JWT · multi-tenant</li>
+                <li data-d="back" data-p="sivet bikeshare split-easy plantsync">API REST</li>
+              </ul>
+            </div>
+            <div class="arch__link" aria-hidden="true"><i></i></div>
+            <div class="arch__layer" data-layer="svc">
+              <span class="arch__name">Servicios</span>
+              <ul>
+                <li data-d="back" data-p="sivet bikeshare split-easy plantsync">Java 21 · Spring Boot</li>
+                <li data-d="back" data-p="plantsync">IA con Gemini · Web3</li>
+                <li data-d="back" data-p="prezto">Kotlin · Spring Boot</li>
+                <li data-d="back" data-p="easyhouse tripmatch">C# · .NET · EF Core</li>
+                <li data-d="back" data-p="mineguard">Contextos acotados (DDD)</li>
+              </ul>
+            </div>
+            <div class="arch__link" aria-hidden="true"><i></i></div>
+            <div class="arch__layer" data-layer="data">
+              <span class="arch__name">Datos</span>
+              <ul>
+                <li data-d="cloud" data-p="sivet bikeshare">PostgreSQL</li>
+                <li data-d="cloud" data-p="prezto">PostGIS</li>
+                <li data-d="cloud" data-p="tripmatch plantsync">MySQL</li>
+                <li data-d="cloud" data-p="easyhouse">SQL Server</li>
+                <li data-d="cloud">MongoDB (certificado)</li>
+              </ul>
+            </div>
+            <div class="arch__link" aria-hidden="true"><i></i></div>
+            <div class="arch__layer" data-layer="infra">
+              <span class="arch__name">Infraestructura</span>
+              <ul>
+                <li data-d="cloud" data-p="bikeshare">Azure</li>
+                <li data-d="cloud" data-p="bikeshare plantsync">Docker</li>
+                <li data-d="cloud" data-p="sivet split-easy tripmatch plantsync">Render</li>
+                <li data-d="cloud" data-p="cuatro-mineros plantsync">Netlify</li>
+                <li data-d="iot" data-p="mineguard">Wokwi · simulación</li>
+              </ul>
+            </div>
+          </div>
+          <div class="stack__used" aria-live="polite" data-reveal>
+            <p class="stack__used-label">Lo usé en</p>
+            <div class="stack__projects" data-stack-projects></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Proceso de ingeniería e impacto ================= -->
+    <section class="process" id="proceso" aria-labelledby="process-title" data-process>
+      <div class="wrap">
+        <h2 class="h-section" id="process-title"><span>De la arquitectura a producción</span></h2>
+        <dl class="metrics">
+          <div data-reveal style="--i:0"><dt>Proyectos construidos</dt><dd data-count-to="11">11</dd></div>
+          <div data-reveal style="--i:1"><dt>MVP completados</dt><dd data-count-to="5">5</dd></div>
+          <div data-reveal style="--i:2"><dt>Producto probado con usuarios reales</dt><dd data-count-to="1">1</dd></div>
+          <div data-reveal style="--i:3"><dt>Nubes donde desplegué</dt><dd data-count-to="3">3</dd></div>
+        </dl>
+        <ol class="steps" data-steps>
+          <li class="steps__line" aria-hidden="true"><span data-steps-fill></span></li>
+          <li class="step" data-step>
+            <span class="num">01</span>
+            <h3>Arquitectura primero</h3>
+            <p>Separo el dominio en contextos, defino los contratos de la API y decido qué vive en cada servicio antes de dibujar pantallas. MineGuard se organizó así, por contextos.</p>
+          </li>
+          <li class="step" data-step>
+            <span class="num">02</span>
+            <h3>MVP que se puede usar</h3>
+            <p>Un flujo completo de punta a punta, no maquetas sueltas. Así cerré MineGuard, Split Easy, EasyHouse, BikeShare y TripMatch.</p>
+          </li>
+          <li class="step" data-step>
+            <span class="num">03</span>
+            <h3>Probar con personas reales</h3>
+            <p>SIVET pasó por usuarios reales de una clínica veterinaria. Lo que dicen al usarlo pesa más que cualquier suposición del equipo.</p>
+          </li>
+          <li class="step" data-step>
+            <span class="num">04</span>
+            <h3>Desplegar y sostener</h3>
+            <p>Contenedores, variables de entorno y despliegue en Render, Azure o Netlify. Microservicios cuando el problema lo pide, como en BikeShare.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Experiencia ================= -->
+    <section class="exp" id="experiencia" aria-labelledby="exp-title">
+      <div class="wrap">
+        <h2 class="h-section" id="exp-title"><span>Experiencia</span></h2>
+        <div class="exp__grid">
+          <ol class="xp">
+            <li><time>2026 —</time><div><b>Fundador y Full-Stack · Prezto</b><p>Producto propio de punta a punta: app Android, backend y reglas de negocio en el servidor.</p></div></li>
+            <li><time>2026</time><div><b>Desarrollador IoT y Full-Stack · Vertex (MineGuard)</b><p>Equipo de 7. Vistas del supervisor y del conductor, nodos ESP32 y arquitectura por contextos.</p></div></li>
+            <li><time>2025</time><div><b>Full-Stack · SIVET, Split Easy, EasyHouse, BikeShare, TripMatch</b><p>SIVET probado con usuarios reales; MVP completos de Split Easy, EasyHouse y BikeShare (microservicios en Azure). Web, móvil y backend, desplegados en Render, Netlify y Azure.</p></div></li>
+            <li><time>2020 — 2021</time><div><b>Encargado de publicidad · Move Now</b><p>Campañas, venta de espacios y producción de videos para marcas.</p></div></li>
+          </ol>
+          <div class="side">
+            <h3>Formación</h3>
+            <p><b>Ingeniería de Software</b><br />Universidad Peruana de Ciencias Aplicadas · 2022 — 2026</p>
+            <p><a class="linkish" href="#certificaciones">24 certificaciones verificables ↓</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Certificaciones (datos en este HTML; filtros en js/main.js) ================= -->
+    <section class="certs" id="certificaciones" aria-labelledby="certs-title" data-certs>
+      <div class="wrap">
+        <div class="certs__head">
+          <h2 class="h-section" id="certs-title"><span>Certificaciones</span></h2>
+          <p class="certs__lead" data-reveal><b data-count-to="24">24</b> credenciales verificables en cuatro frentes. Cada una tiene su ID; cópialo o ábrelo para comprobarla.</p>
+        </div>
+        <div class="certs__filters" data-reveal>
+          <div class="chips" role="group" aria-label="Filtrar por especialidad">
+            <button class="chip is-on" type="button" data-f-area="all" aria-pressed="true">Todas</button>
+            <button class="chip" type="button" data-f-area="ia" aria-pressed="false">IA &amp; Cloud <small>4</small></button>
+            <button class="chip" type="button" data-f-area="prod" aria-pressed="false">Producto &amp; Agilidad <small>9</small></button>
+            <button class="chip" type="button" data-f-area="sec" aria-pressed="false">Ciberseguridad &amp; Infraestructura <small>2</small></button>
+            <button class="chip" type="button" data-f-area="biz" aria-pressed="false">Datos, Negocios &amp; Liderazgo <small>9</small></button>
+          </div>
+          <div class="chips" role="group" aria-label="Filtrar por año">
+            <button class="chip is-on" type="button" data-f-year="all" aria-pressed="true">Todos los años</button>
+            <button class="chip" type="button" data-f-year="2026" aria-pressed="false">2026</button>
+            <button class="chip" type="button" data-f-year="2025" aria-pressed="false">2025</button>
+            <button class="chip" type="button" data-f-year="2024" aria-pressed="false">2024</button>
+            <button class="chip" type="button" data-f-year="2023" aria-pressed="false">2023</button>
+          </div>
+          <p class="certs__count" aria-live="polite" data-certs-count>Mostrando 24 de 24</p>
+        </div>
+        <div class="certs__body">
+          <aside class="certs__rail" aria-label="Bloques">
+            <span class="certs__rail-bar" aria-hidden="true"><span data-certs-bar></span></span>
+            <ol>
+              <li data-rail="ia"><a href="#cb-ia"><span class="num">01</span><b>IA &amp; Cloud</b><span class="certs__rail-n" data-rail-n>4</span></a><p>Modelos de lenguaje, IA responsable y diseño de instrucciones para agentes en Google Cloud. La base para construir funciones con IA que se puedan explicar y auditar.</p></li>
+              <li data-rail="prod"><a href="#cb-prod"><span class="num">02</span><b>Producto &amp; Agilidad</b><span class="certs__rail-n" data-rail-n>9</span></a><p>De la hipótesis al producto: gestión de producto digital, analítica, design thinking y Scrum a escala de equipos de equipos.</p></li>
+              <li data-rail="sec"><a href="#cb-sec"><span class="num">03</span><b>Ciberseguridad &amp; Infraestructura</b><span class="certs__rail-n" data-rail-n>2</span></a><p>Defensa de sistemas, administración de servidores y servicios de infraestructura de TI. Lo que sostiene a un producto cuando ya tiene usuarios.</p></li>
+              <li data-rail="biz"><a href="#cb-biz"><span class="num">04</span><b>Datos, Negocios &amp; Liderazgo</b><span class="certs__rail-n" data-rail-n>9</span></a><p>Datos con MongoDB y Excel avanzado, transformación digital, negocios internacionales y cómo motivar a un equipo.</p></li>
+            </ol>
+          </aside>
+          <div class="certs__blocks">
+            <div class="cblock" id="cb-ia" data-block="ia">
+              <h3 class="cblock__title"><span class="num">01</span>IA &amp; Cloud</h3>
+              <ul class="cgrid">
+                <li class="cert" data-area="ia" data-cyear="2025" data-flash>
+                  <span class="cert__issuer">Google</span>
+                  <h4 class="cert__title">Introducción a los modelos de lenguaje grandes</h4>
+                  <div class="cert__meta">
+                    <time datetime="2025-11">nov. 2025</time>
+                    <button class="cert__id" type="button" data-copy="20438258" aria-label="Copiar ID de credencial 20438258"><code>20438258</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    
+                  </div>
+                </li>
+                <li class="cert" data-area="ia" data-cyear="2025" data-flash>
+                  <span class="cert__issuer">Google</span>
+                  <h4 class="cert__title">Introducción a la IA responsable</h4>
+                  <div class="cert__meta">
+                    <time datetime="2025-11">nov. 2025</time>
+                    <button class="cert__id" type="button" data-copy="20438272" aria-label="Copiar ID de credencial 20438272"><code>20438272</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    
+                  </div>
+                </li>
+                <li class="cert" data-area="ia" data-cyear="2025" data-flash>
+                  <span class="cert__issuer">Google</span>
+                  <h4 class="cert__title">Diseño de instrucciones en Agent Platform</h4>
+                  <div class="cert__meta">
+                    <time datetime="2025-11">nov. 2025</time>
+                    <button class="cert__id" type="button" data-copy="20439624" aria-label="Copiar ID de credencial 20439624"><code>20439624</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    
+                  </div>
+                </li>
+                <li class="cert" data-area="ia" data-cyear="2025" data-flash>
+                  <span class="cert__issuer">Google</span>
+                  <h4 class="cert__title">IA responsable: Aplica los principios de la IA con Google Cloud</h4>
+                  <div class="cert__meta">
+                    <time datetime="2025-11">nov. 2025</time>
+                    <button class="cert__id" type="button" data-copy="20439683" aria-label="Copiar ID de credencial 20439683"><code>20439683</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="cblock" id="cb-prod" data-block="prod">
+              <h3 class="cblock__title"><span class="num">02</span>Producto &amp; Agilidad</h3>
+              <ul class="cgrid">
+                <li class="cert" data-area="prod" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">University of Virginia</span>
+                  <h4 class="cert__title">Digital Product Management: Modern Fundamentals</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="0FCLSDUMFAUA" aria-label="Copiar ID de credencial 0FCLSDUMFAUA"><code>0FCLSDUMFAUA</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/0FCLSDUMFAUA" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="prod" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">University of Virginia</span>
+                  <h4 class="cert__title">Agile Meets Design Thinking</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="FH8IV759XC30" aria-label="Copiar ID de credencial FH8IV759XC30"><code>FH8IV759XC30</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/FH8IV759XC30" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="prod" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">University of Virginia</span>
+                  <h4 class="cert__title">Hypothesis-Driven Development</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="UL9TFVMSC36Q" aria-label="Copiar ID de credencial UL9TFVMSC36Q"><code>UL9TFVMSC36Q</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/UL9TFVMSC36Q" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="prod" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">University of Virginia</span>
+                  <h4 class="cert__title">Product Analytics and AI</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="QV77BIDXBUV1" aria-label="Copiar ID de credencial QV77BIDXBUV1"><code>QV77BIDXBUV1</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/QV77BIDXBUV1" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="prod" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">LearnQuest</span>
+                  <h4 class="cert__title">Combining Scrum with Other Agile Methodologies</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="TBY49IQ6H0RH" aria-label="Copiar ID de credencial TBY49IQ6H0RH"><code>TBY49IQ6H0RH</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/TBY49IQ6H0RH" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="prod" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">LearnQuest</span>
+                  <h4 class="cert__title">Scrum Master Certification: Scaling Agile and the Team-of-Teams</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="CUR8M6S8A4EI" aria-label="Copiar ID de credencial CUR8M6S8A4EI"><code>CUR8M6S8A4EI</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/CUR8M6S8A4EI" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="prod" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">LearnQuest</span>
+                  <h4 class="cert__title">Scrum Master Certification: Scrum Methodologies</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="Z1SEZWJG6612" aria-label="Copiar ID de credencial Z1SEZWJG6612"><code>Z1SEZWJG6612</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/Z1SEZWJG6612" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="prod" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">LearnQuest</span>
+                  <h4 class="cert__title">Introduction to Scrum Master Training</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="79MQ31D8WNJU" aria-label="Copiar ID de credencial 79MQ31D8WNJU"><code>79MQ31D8WNJU</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/79MQ31D8WNJU" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="prod" data-cyear="2023" data-flash>
+                  <span class="cert__issuer">SCRUMstudy</span>
+                  <h4 class="cert__title">Scrum Fundamentals Certified (SFC)</h4>
+                  <div class="cert__meta">
+                    <time datetime="2023-10">oct. 2023</time>
+                    <button class="cert__id" type="button" data-copy="998948" aria-label="Copiar ID de credencial 998948"><code>998948</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="cblock" id="cb-sec" data-block="sec">
+              <h3 class="cblock__title"><span class="num">03</span>Ciberseguridad &amp; Infraestructura</h3>
+              <ul class="cgrid">
+                <li class="cert" data-area="sec" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">Google</span>
+                  <h4 class="cert__title">IT Security: Defense against the digital dark arts</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="QVO46607SSMT" aria-label="Copiar ID de credencial QVO46607SSMT"><code>QVO46607SSMT</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/QVO46607SSMT" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="sec" data-cyear="2026" data-flash>
+                  <span class="cert__issuer">Google</span>
+                  <h4 class="cert__title">System Administration and IT Infrastructure Services</h4>
+                  <div class="cert__meta">
+                    <time datetime="2026-11">nov. 2026</time>
+                    <button class="cert__id" type="button" data-copy="D39M21ZOP8MC" aria-label="Copiar ID de credencial D39M21ZOP8MC"><code>D39M21ZOP8MC</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/D39M21ZOP8MC" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="cblock" id="cb-biz" data-block="biz">
+              <h3 class="cblock__title"><span class="num">04</span>Datos, Negocios &amp; Liderazgo</h3>
+              <ul class="cgrid">
+                <li class="cert" data-area="biz" data-cyear="2025" data-flash>
+                  <span class="cert__issuer">Macquarie University</span>
+                  <h4 class="cert__title">Excel Skills for Business: Advanced</h4>
+                  <div class="cert__meta">
+                    <time datetime="2025-11">nov. 2025</time>
+                    <button class="cert__id" type="button" data-copy="HT5NYLDYMGJ2" aria-label="Copiar ID de credencial HT5NYLDYMGJ2"><code>HT5NYLDYMGJ2</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/HT5NYLDYMGJ2" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="biz" data-cyear="2025" data-flash>
+                  <span class="cert__issuer">Macquarie University</span>
+                  <h4 class="cert__title">Excel Skills for Business: Intermediate II</h4>
+                  <div class="cert__meta">
+                    <time datetime="2025-11">nov. 2025</time>
+                    <button class="cert__id" type="button" data-copy="QVSP5UXG00OY" aria-label="Copiar ID de credencial QVSP5UXG00OY"><code>QVSP5UXG00OY</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/QVSP5UXG00OY" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="biz" data-cyear="2024" data-flash>
+                  <span class="cert__issuer">MongoDB</span>
+                  <h4 class="cert__title">Introduction to MongoDB</h4>
+                  <div class="cert__meta">
+                    <time datetime="2024-09">sept. 2024</time>
+                    <button class="cert__id" type="button" data-copy="MDB4sv6qm7cmq" aria-label="Copiar ID de credencial MDB4sv6qm7cmq"><code>MDB4sv6qm7cmq</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    
+                  </div>
+                </li>
+                <li class="cert" data-area="biz" data-cyear="2024" data-flash>
+                  <span class="cert__issuer">The Chinese University of Hong Kong</span>
+                  <h4 class="cert__title">Doing Business in China</h4>
+                  <div class="cert__meta">
+                    <time datetime="2024-05">may. 2024</time>
+                    <button class="cert__id" type="button" data-copy="W3P4QZD5NNW9" aria-label="Copiar ID de credencial W3P4QZD5NNW9"><code>W3P4QZD5NNW9</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/W3P4QZD5NNW9" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="biz" data-cyear="2023" data-flash>
+                  <span class="cert__issuer">BCG</span>
+                  <h4 class="cert__title">Transformación digital</h4>
+                  <div class="cert__meta">
+                    <time datetime="2023-11">nov. 2023</time>
+                    <button class="cert__id" type="button" data-copy="Z4UDNF592DGV" aria-label="Copiar ID de credencial Z4UDNF592DGV"><code>Z4UDNF592DGV</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/Z4UDNF592DGV" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="biz" data-cyear="2023" data-flash>
+                  <span class="cert__issuer">Universidad ORT Uruguay</span>
+                  <h4 class="cert__title">¡A Programar! Una introducción a la programación</h4>
+                  <div class="cert__meta">
+                    <time datetime="2023-10">oct. 2023</time>
+                    <button class="cert__id" type="button" data-copy="8MMQNEUBM6NB" aria-label="Copiar ID de credencial 8MMQNEUBM6NB"><code>8MMQNEUBM6NB</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/8MMQNEUBM6NB" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="biz" data-cyear="2023" data-flash>
+                  <span class="cert__issuer">Universidad de Chile</span>
+                  <h4 class="cert__title">¿Cómo (nos) cambia la Tecnología?</h4>
+                  <div class="cert__meta">
+                    <time datetime="2023-10">oct. 2023</time>
+                    <button class="cert__id" type="button" data-copy="GSF6DDECVJ77" aria-label="Copiar ID de credencial GSF6DDECVJ77"><code>GSF6DDECVJ77</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/GSF6DDECVJ77" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="biz" data-cyear="2023" data-flash>
+                  <span class="cert__issuer">University of Michigan</span>
+                  <h4 class="cert__title">Cómo inspirar y a motivar personas</h4>
+                  <div class="cert__meta">
+                    <time datetime="2023-06">jun. 2023</time>
+                    <button class="cert__id" type="button" data-copy="V5ZCJER9RSN5" aria-label="Copiar ID de credencial V5ZCJER9RSN5"><code>V5ZCJER9RSN5</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/V5ZCJER9RSN5" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+                <li class="cert" data-area="biz" data-cyear="2023" data-flash>
+                  <span class="cert__issuer">Rutgers the State University of New Jersey</span>
+                  <h4 class="cert__title">Influencer Marketing Strategy</h4>
+                  <div class="cert__meta">
+                    <time datetime="2023-05">may. 2023</time>
+                    <button class="cert__id" type="button" data-copy="FDCMHW7RXBY2" aria-label="Copiar ID de credencial FDCMHW7RXBY2"><code>FDCMHW7RXBY2</code><svg class="ic"><use href="#i-copy"/></svg></button>
+                    <a class="cert__verify" href="https://www.coursera.org/verify/FDCMHW7RXBY2" target="_blank" rel="noopener">Verificar<svg class="ic"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="certs__empty" data-certs-empty hidden>No hay certificaciones con ese filtro. <button class="linkish" type="button" data-f-reset>Ver todas</button></p>
+      </div>
+    </section>
+
+    <!-- ================= Contacto ================= -->
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap contact__grid">
+        <div class="contact__text">
+        <h2 class="contact__title" id="contact-title">Construyamos algo que llegue a producción.</h2>
+        <a class="contact__mail" href="mailto:rodrigoalaya_2004@hotmail.com"><svg class="ic"><use href="#i-mail"/></svg>rodrigoalaya_2004@hotmail.com</a>
+        <div class="contact__links actions">
+          <button class="btn btn--solid" type="button" data-copy="rodrigoalaya_2004@hotmail.com" data-copy-label="Correo copiado"><svg class="ic"><use href="#i-copy"/></svg>Copiar correo</button>
+          <a class="btn btn--ghost" href="refrencias/CV_Rodrigo-Alaya.pdf" download><svg class="ic"><use href="#i-download"/></svg>Descargar CV</a>
+          <a class="btn btn--ghost" href="https://github.com/ALAYA1803" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/rodrigo-alaya-0881022b5/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        </div>
+        </div>
+        <!-- Rodrigo en 3D (assets/models/rodrigo-stylized.glb, modelado en Blender: src/blender/rodrigo_stylized.py) -->
+        <div class="contact__avatar">
+          <canvas data-avatar aria-label="Figura 3D de Rodrigo saludando, con camisa marrón y lentes de sol sobre la cabeza"></canvas>
+        </div>
+      </div>
+      <footer class="foot wrap"><span class="foot__brand"><span class="logo" aria-hidden="true"><img class="logo__img logo__img--light" data-logo-src="assets/LOGOS/LOGO-NEGRO.png" alt="" width="2048" height="2048" decoding="async" /><img class="logo__img logo__img--dark" data-logo-src="assets/LOGOS/LOGO-BLANCO.png" alt="" width="2048" height="2048" decoding="async" /></span>© <span data-year>2026</span> Rodrigo Alaya Cabrera</span><span>Hecho a mano con HTML, CSS, JavaScript y Three.js</span></footer>
+    </section>
+  </main>
+
+  <!-- Dock de acción rápida: aparece al bajar del hero y se oculta en Contacto -->
+  <div class="dock" data-dock aria-label="Acciones rápidas" role="toolbar">
+    <button type="button" class="dock__btn" data-copy="rodrigoalaya_2004@hotmail.com" data-copy-label="Correo copiado"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar correo</span></button>
+    <a class="dock__btn" href="refrencias/CV_Rodrigo-Alaya.pdf" download><svg class="ic"><use href="#i-download"/></svg><span>CV</span></a>
+    <a class="dock__btn" href="https://github.com/ALAYA1803" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg><span>GitHub</span></a>
+    <a class="dock__btn" href="https://www.linkedin.com/in/rodrigo-alaya-0881022b5/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a>
+    <a class="dock__btn dock__btn--main" href="#contacto"><span>Hablemos</span></a>
+  </div>
+  <div class="toast" role="status" aria-live="polite" data-toast><svg class="ic"><use href="#i-check"/></svg><span data-toast-text></span></div>
+
+  <!-- ================= Ventana de proyecto ================= -->
+  <dialog class="win" data-win aria-labelledby="win-title">
+    <div class="win__bar">
+      <span class="win__title" id="win-title" data-win-title></span>
+      <button class="win__close" type="button" data-win-close aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="win__body" data-win-body></div>
+  </dialog>
+
+  <!-- Fichas de proyecto (se copian dentro de la ventana) -->
+  <template id="p-sobre-mi">
+    <figure class="w-hero"><img src="img/rodrigo-escritorio.jpg" alt="Mi versión en figura 3D saludando frente a mi escritorio con tres monitores llenos de código y el logo de GitHub en neón" width="1600" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">Lima, Perú · Ingeniero de Software Full-Stack</p>
+        <h3>Hola, soy Rodrigo</h3>
+        <p><b>Lo que hago.</b> Construyo productos completos de punta a punta: la interfaz web y móvil, la API, el modelo de datos y el despliegue. Me gusta que lo que escribo llegue a producción y lo use gente real, como SIVET, que ya se probó con usuarios reales.</p>
+        <p><b>Cómo pienso.</b> Combino un frontend cuidado (Angular, Vue, Kotlin, Flutter) con un backend sólido (Spring Boot, C# .NET) y bases de datos bien modeladas. Diseño con arquitectura de microservicios, documento con el modelo C4 y BPMN, y trabajo con Scrum y PMBOK para entregar valor en cada sprint.</p>
+        <p><b>Mi método.</b> Investigarlo, dominarlo y lanzarlo. Cuando no conozco una herramienta, la investigo hasta dominarla. Así llegué a modelar en Blender las escenas 3D de mis landings o a montar microservicios con Eureka y Docker en Azure.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Enfoque</dt><dd>Arquitecturas escalables, código limpio y valor de negocio</dd></dl>
+        <dl class="w-meta__gap"><dt>Arquitectura y calidad</dt><dd>Microservicios · Modelo C4 · BPMN · Pruebas unitarias con NUnit · Ciclo PDCA</dd></dl>
+        <p class="w-links"><a href="https://github.com/ALAYA1803" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/rodrigo-alaya-0881022b5/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+      </aside>
+    </div>
+
+    <section class="gh" data-gh aria-busy="true">
+      <header class="gh__head">
+        <h4 class="gh__title"><svg class="ic"><use href="#i-github"/></svg>Mi GitHub, en vivo</h4>
+        <p class="gh__src" data-gh-src><span class="sk sk--text" style="--w: 11rem"></span></p>
+      </header>
+
+      <div class="gh__stats">
+        <div class="gh-stat"><b data-gh-n="repos"><span class="sk sk--num"></span></b><span>repositorios públicos</span></div>
+        <div class="gh-stat"><b>571</b><span>contribuciones en el último año</span></div>
+        <div class="gh-stat"><b data-gh-n="langs"><span class="sk sk--num"></span></b><span>lenguajes principales</span></div>
+        <div class="gh-stat"><b data-gh-n="since"><span class="sk sk--num"></span></b><span>programando en GitHub desde</span></div>
+      </div>
+
+      <div class="gh__grid">
+        <div class="gh__block">
+          <h5>Lenguajes en mis repositorios</h5>
+          <ul class="gh-langs" data-gh-langs>
+            <li class="sk-row"><span class="sk sk--text" style="--w: 40%"></span><span class="sk sk--bar"></span></li>
+            <li class="sk-row"><span class="sk sk--text" style="--w: 30%"></span><span class="sk sk--bar"></span></li>
+            <li class="sk-row"><span class="sk sk--text" style="--w: 35%"></span><span class="sk sk--bar"></span></li>
+            <li class="sk-row"><span class="sk sk--text" style="--w: 25%"></span><span class="sk sk--bar"></span></li>
+          </ul>
+        </div>
+        <div class="gh__block">
+          <h5>En lo que estuve trabajando</h5>
+          <ol class="gh-recent" data-gh-recent>
+            <li class="sk-row"><span class="sk sk--dot"></span><span class="sk sk--text" style="--w: 60%"></span></li>
+            <li class="sk-row"><span class="sk sk--dot"></span><span class="sk sk--text" style="--w: 45%"></span></li>
+            <li class="sk-row"><span class="sk sk--dot"></span><span class="sk sk--text" style="--w: 55%"></span></li>
+            <li class="sk-row"><span class="sk sk--dot"></span><span class="sk sk--text" style="--w: 40%"></span></li>
+            <li class="sk-row"><span class="sk sk--dot"></span><span class="sk sk--text" style="--w: 50%"></span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="gh__read">
+        <h5>Lo que dice mi GitHub de mí</h5>
+        <ul>
+          <li><b>Separo bien las capas.</b> Casi todos mis productos tienen un repositorio para el cliente y otro para la API: <code>sivet-app</code> y <code>sivet-backend</code>, <code>prezto-app</code> y <code>prezto-back</code>, <code>front-splieasy</code> y <code>back-spliteasy</code>, <code>front-bikeshare</code> y <code>BIKESHARE-API-MONOLITIC</code>.</li>
+          <li><b>Trabajo en equipo con pull requests.</b> Tengo el logro Pull Shark ×3 por PR fusionados, además de YOLO y Quickdraw. Muchos proyectos viven en organizaciones de equipo como Vertex (MineGuard), EasyHouse-Finanzas, upc-si657-bikeshare y Xplora (TripMatch).</li>
+          <li><b>Publico lo que hago.</b> Mis landings (Cuatro Mineros, MineGuard, Meca Paws) están desplegadas con GitHub Pages; las APIs, en Render o Azure, y los frontends, en Netlify.</li>
+          <li><b>Toco muchos lenguajes, con criterio.</b> TypeScript y Angular para web, Kotlin para Android y backend, Java con Spring Boot y C# con .NET para APIs, y SQL en PostgreSQL, MySQL y MongoDB.</li>
+        </ul>
+      </div>
+
+      <div class="gh__chips">
+        <h5>Stack que aparece en mi perfil</h5>
+        <p class="chips"><span>Angular</span><span>Vue</span><span>TypeScript</span><span>HTML</span><span>CSS</span><span>Figma</span><span>Flutter</span><span>Kotlin</span><span>Dart</span><span>C#</span><span>.NET</span><span>Java</span><span>Python</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Docker</span><span>Git</span><span>Azure</span><span>Scrum</span><span>PMBOK</span><span>Jira</span><span>Power BI</span><span>Excel</span></p>
+      </div>
+      <p class="w-note">El número de contribuciones viene de mi perfil (diciembre de 2026). Lo demás se pide a la API pública de GitHub al abrir esta ventana.</p>
+    </section>
+  </template>
+
+  <template id="p-plantsync">
+    <figure class="w-hero"><img src="img/plantsync-dashboard.jpg" alt="Vista general de la web de PlantSync: saludo, resumen de plantas, cuidados pendientes y próximo logro" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">Diciembre 2026 · Lo más reciente · Web, API, landing y app móvil</p>
+        <h3>PlantSync</h3>
+        <p><b>Problema.</b> Muchas plantas de casa se pierden por un riego olvidado o porque nadie sabe leer qué les pasa a sus hojas. PlantSync junta en un solo lugar sensores, recordatorios e inteligencia artificial para cuidarlas.</p>
+        <p><b>Lo que hice.</b> Avancé las cuatro piezas del producto. La web en Vue 3 y TypeScript con PrimeVue y Pinia. La API en Spring Boot 3.5 con Java 21, organizada como monolito modular con contextos de IAM, perfiles, plantas, IoT, cuidados, guías, IA y recompensas. La landing bilingüe en HTML, CSS y JavaScript. Y la app móvil en Flutter.</p>
+        <p><b>Qué hace.</b> Registras tus plantas, programas sus cuidados y vinculas un nodo IoT que envía humedad y temperatura. Puedes subir una foto para analizar su salud y conversar con un asistente con Gemini que propone acciones que tú confirmas. Si cuidas bien tu planta 30 días, ganas una medalla verde en Ethereum Sepolia firmando con tu billetera.</p>
+        <p><b>Calidad y despliegue.</b> Migraciones con Flyway, pruebas con Vitest, JUnit y JaCoCo, y verificación en GitHub Actions. La web va en Netlify, la API en Render con Docker y la base MySQL en Aiven.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>Vue 3 · TypeScript · PrimeVue · Spring Boot 3.5 · Java 21 · MySQL · Flyway · Flutter · Gemini · Solidity · Docker · Netlify · Render</dd></dl>
+        <dl class="w-meta__gap"><dt>Equipo</dt><dd>NaturaTech · 4 personas</dd></dl>
+        <p class="w-links"><a href="https://github.com/1ASI0728-2620-9077-NaturaTech/NaturaTech-web-app" target="_blank" rel="noopener">Web ↗</a><a href="https://github.com/1ASI0728-2620-9077-NaturaTech/NaturaTech-web-service" target="_blank" rel="noopener">API ↗</a><a href="https://github.com/1ASI0728-2620-9077-NaturaTech/NaturaTech-landing-page" target="_blank" rel="noopener">Landing ↗</a><a href="https://github.com/1ASI0728-2620-9077-NaturaTech/NaturaTech-mobile-app" target="_blank" rel="noopener">App ↗</a><a href="https://github.com/1ASI0728-2620-9077-NaturaTech/NaturaTech-report" target="_blank" rel="noopener">Informe ↗</a></p>
+      </aside>
+    </div>
+    <div class="w-gallery"><img src="img/plantsync-plantas.jpg" alt="Colección de plantas con humedad, luz y temperatura de cada una" width="1440" height="900" loading="lazy" /><img src="img/plantsync-salud.jpg" alt="Análisis de salud de una planta a partir de una foto" width="1440" height="900" loading="lazy" /><img src="img/plantsync-asistente.jpg" alt="Asistente de cultivo que propone acciones con confirmación" width="1440" height="900" loading="lazy" /><img src="img/plantsync-landing.jpg" alt="Landing de PlantSync: Let nature grow. Let AI take care." width="1440" height="900" loading="lazy" /><img src="img/plantsync-landing-funciones.jpg" alt="Sección de funciones de la landing: diagnóstico por foto, agente con sensores y recompensas Web3" width="1440" height="900" loading="lazy" /><img src="img/plantsync-movil.jpg" alt="Diseño de la app móvil: mis plantas, detalle de la Monstera y cuidados" width="1440" height="900" loading="lazy" /></div>
+    <p class="w-note">Las capturas de la web son del recorrido de demostración con datos de ejemplo. Las de la app móvil son del diseño incluido en el informe.</p>
+  </template>
+
+  <template id="p-sivet">
+    <figure class="w-hero"><img src="img/sivet-dashboard.jpg" alt="Dashboard de SIVET con ingresos del día, flujo de pacientes y métodos de pago" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">Producto terminado · probado con usuarios reales · Full-Stack</p>
+        <h3>SIVET</h3>
+        <p><b>Problema.</b> Las veterinarias pequeñas llevan pacientes, citas y ventas en cuadernos y hojas sueltas.</p>
+        <p><b>Lo que hice.</b> El sistema completo: frontend en Angular 20 con Signals y backend en Spring Boot 4 con Java 21. Cada clínica es un tenant aislado: el backend toma su <code>clinica_id</code> del JWT y filtra cada consulta, así el cliente nunca lo envía. Contraseñas con BCrypt, IDs UUID, recetas en PDF y reportes en Excel.</p>
+        <p><b>Resultado.</b> Producto terminado y probado con usuarios reales, con la API desplegada en Render con Docker.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>Angular 20 · Spring Boot 4 · Java 21 · PostgreSQL · Spring Security · JWT · Docker</dd></dl>
+        <p class="w-links"><a href="https://github.com/ALAYA1803/sivet-app" target="_blank" rel="noopener">Frontend ↗</a><a href="https://github.com/ALAYA1803/sivet-backend" target="_blank" rel="noopener">Backend ↗</a></p>
+      </aside>
+    </div>
+    <div class="w-gallery"><img src="img/sivet-pos.jpg" alt="Punto de venta de SIVET" width="1440" height="900" loading="lazy" /><img src="img/sivet-pacientes.jpg" alt="Lista de pacientes de SIVET" width="1440" height="900" loading="lazy" /></div>
+    <p class="w-note">Capturas con los datos de demostración del repositorio.</p>
+  </template>
+
+  <template id="p-tripmatch">
+    <figure class="w-hero"><img src="img/tripmatch-app.jpg" alt="Pantallas de TripMatch: inicio del turista, búsqueda, detalle de experiencia y panel de reservas de la agencia" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">2025 · MVP completado · Startup Xplora (equipo de 5)</p>
+        <h3>TripMatch</h3>
+        <p><b>Problema.</b> Los viajeros no encuentran experiencias auténticas y confiables, y las agencias locales no tienen herramientas digitales para mostrarse y gestionar reservas frente a las grandes plataformas.</p>
+        <p><b>Lo que hice.</b> Entrevistas con turistas y agencias para levantar requisitos, y los diagramas de clases por bounded context con Domain-Driven Design. En el backend escribí los escenarios BDD de registro, edición de experiencias, confirmación de reservas, historial de consultas y reseñas con su promedio, más las pruebas del servicio de reseñas.</p>
+        <p><b>Resultado.</b> MVP con seis bounded contexts (IAM, perfiles, experiencias, reservas, consultas y reseñas), app móvil para turistas y agencias, landing publicada y API desplegada en Render.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>Flutter · Kotlin · C# .NET · Entity Framework Core · MySQL · Swagger · Render · GitHub Pages</dd></dl>
+        <p class="w-links"><a href="https://xplora.github.io/workstation-landing-page/" target="_blank" rel="noopener">Landing ↗</a><a href="https://github.com/Xplora/workstation-markdown" target="_blank" rel="noopener">Informe del MVP ↗</a><a href="https://github.com/ALAYA1803/BACKEND-TRIPMATCH" target="_blank" rel="noopener">Backend ↗</a></p>
+      </aside>
+    </div>
+    <div class="w-gallery"><img src="img/tripmatch-landing.jpg" alt="Landing de TripMatch: Where travel meets digital ease" width="1440" height="900" loading="lazy" /></div>
+    <p class="w-note">Pantallas tomadas de los mockups del informe del MVP.</p>
+  </template>
+
+  <template id="p-easyhouse">
+    <figure class="w-hero"><img src="img/easyhouse-simulador.jpg" alt="Simulador de crédito de EasyHouse: parámetros, moneda, tipo de tasa, periodo de gracia y Bono Techo Propio" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">2025 · MVP completado · Frontend y backend</p>
+        <h3>EasyHouse</h3>
+        <p><b>Problema.</b> En una caseta de ventas, explicar un crédito hipotecario MiVivienda es lento y poco transparente: tasas, periodos de gracia y bonos se calculan a mano.</p>
+        <p><b>Lo que hice.</b> El frontend y el backend. En Angular 20, el flujo del simulador por pasos, el dashboard, clientes, inmuebles y reportes en PDF. En C# .NET, la API que calcula el cronograma con el método francés, convierte tasas nominales y efectivas, aplica periodos de gracia total o parcial y el Bono Techo Propio, y obtiene VAN y TIR según los lineamientos de la SBS.</p>
+        <p><b>Resultado.</b> MVP completo: simulación en soles o dólares, de punta a punta, para asesores inmobiliarios.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>Angular 20 · TypeScript · jsPDF · C# .NET · Entity Framework Core · SQL Server · AutoMapper · Swagger · Netlify · Render</dd></dl>
+        <p class="w-links"><a href="https://github.com/EasyHouse-Finanzas/EasyHouse-App_Web" target="_blank" rel="noopener">Frontend ↗</a><a href="https://github.com/EasyHouse-Finanzas/EasyHouse-Backend" target="_blank" rel="noopener">Backend ↗</a></p>
+      </aside>
+    </div>
+    <div class="w-gallery"><img src="img/easyhouse-dashboard.jpg" alt="Dashboard de EasyHouse con indicadores y tasa MiVivienda" width="1440" height="900" loading="lazy" /><img src="img/easyhouse-login.jpg" alt="Ingreso a EasyHouse" width="1440" height="900" loading="lazy" /></div>
+    <p class="w-note">Capturas del frontend compilado desde el repositorio, sin datos del servidor.</p>
+  </template>
+
+  <template id="p-bikeshare">
+    <figure class="w-hero"><img src="img/bikeshare-login.jpg" alt="Pantalla de ingreso de BikeShare" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">2025 · MVP completado · Microservicios en Azure</p>
+        <h3>BikeShare</h3>
+        <p><b>Idea.</b> Personas que tienen bicicletas paradas las alquilan a quienes las necesitan en la ciudad, con reservas, mapa, reseñas y soporte.</p>
+        <p><b>Cómo está hecho.</b> Microservicios con Spring Cloud: un API Gateway, un servidor de descubrimiento Eureka y cinco servicios independientes (identidad, catálogo, reservas, reseñas y soporte), cada uno con su propia base de datos PostgreSQL. Todo se levanta con Docker y quedó configurado en Azure. El frontend en Angular separa las vistas del dueño y del arrendatario.</p>
+        <p><b>Resultado.</b> MVP completo. Antes lo había construido como monolito; esta versión lo divide en servicios que se despliegan y escalan por separado.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>Java 21 · Spring Boot 3.4 · Spring Cloud Gateway · Eureka · PostgreSQL · Docker · Azure · Angular 19</dd></dl>
+        <p class="w-links"><a href="https://github.com/upc-si657-bikeshare" target="_blank" rel="noopener">Microservicios ↗</a><a href="https://github.com/ALAYA1803/BIKESHARE-API-MONOLITIC" target="_blank" rel="noopener">Versión monolito ↗</a></p>
+      </aside>
+    </div>
+  </template>
+
+  <template id="p-mineguard">
+    <figure class="w-hero"><img src="img/mineguard-centro-control.jpg" alt="Centro de Control Operativo de MineGuard" width="1600" height="858" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">2026 · MVP completado · Equipo Vertex (7 personas)</p>
+        <h3>MineGuard</h3>
+        <p><b>Problema.</b> En minas de tajo abierto, camiones autónomos y vehículos livianos comparten rutas, y avisar por radio llega tarde.</p>
+        <p><b>Lo que hice.</b> Una malla de seguridad digital: nodos ESP32 con sensor ultrasónico en la ruta y un wearable con botón de pánico alertan al conductor y al centro de control. En el sprint 3 hice la vista de desempeño del conductor, el ingreso del supervisor, la edición de conductores y la validación de vehículo detenido antes de cerrar sesión.</p>
+        <p><b>Resultado.</b> Landing y app web desplegadas, con servicios en Render.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>ESP32 · Wokwi · DDD · Modelo C4 · Render · Netlify</dd></dl>
+        <p class="w-links"><a href="https://github.com/1ASI0572-2610-6779-Vertex/mineguard-report" target="_blank" rel="noopener">Informe ↗</a><a href="https://github.com/ALAYA1803/Mineguard-Landing" target="_blank" rel="noopener">Landing ↗</a></p>
+      </aside>
+    </div>
+    <div class="w-gallery"><img src="img/mineguard-nodo-esp32.jpg" alt="Simulación del nodo de proximidad con ESP32 y HC-SR04" width="726" height="594" loading="lazy" /><img src="img/mineguard-wearable-esp32.jpg" alt="Simulación del wearable del conductor con botón de pánico" width="615" height="631" loading="lazy" /><img src="img/mineguard-landing.jpg" alt="Landing de MineGuard: Digital Safety Mesh" width="1440" height="900" loading="lazy" /></div>
+  </template>
+
+  <template id="p-cuatro-mineros">
+    <figure class="w-hero"><img src="img/cuatro-mineros-hero.jpg" alt="Portada de la landing de Cuatro Mineros" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">Diciembre 2026 · Diseño y desarrollo</p>
+        <h3>Cuatro Mineros</h3>
+        <p><b>Reto.</b> Contar la historia de un pisco 100% Quebranta de Ica: la memoria minera, el valle y el oficio.</p>
+        <p><b>Lo que hice.</b> Diseño y desarrollo de la landing con narrativa de scroll en GSAP, ScrollTrigger y Lenis. Modelé en Blender los objetos 3D y la escena del producto. Incluye control de edad, versión en inglés y SEO.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>HTML · CSS · JavaScript · GSAP · ScrollTrigger · Lenis · Blender</dd></dl>
+        <p class="w-links"><a href="https://github.com/ALAYA1803/landing-cuatro.mineros" target="_blank" rel="noopener">Repositorio ↗</a></p>
+      </aside>
+    </div>
+    <div class="w-gallery"><img src="img/cuatro-mineros-roca.jpg" alt="Sección El silencio de la roca" width="1440" height="900" loading="lazy" /><img src="img/cuatro-mineros-mapa.jpg" alt="Mapa en relieve de Ica" width="1440" height="900" loading="lazy" /></div>
+  </template>
+
+  <template id="p-split-easy">
+    <figure class="w-hero"><img src="img/spliteasy-landing.jpg" alt="Landing de Split Easy" width="1600" height="762" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">2025 · MVP completado · Full-Stack y UI/UX</p>
+        <h3>Split Easy</h3>
+        <p><b>Problema.</b> Dividir los gastos de una casa en partes iguales no es justo cuando cada miembro gana distinto.</p>
+        <p><b>Lo que hice.</b> El diseño de la interfaz y la lógica del backend que reparte cada cuenta en proporción al ingreso declarado, más sesiones y seguridad. Hay versión web y app Android.</p>
+        <p><b>Resultado.</b> API en Render y frontend en Netlify.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>Angular · Spring Boot · Java 17 · Kotlin · Render · Netlify</dd></dl>
+        <p class="w-links"><a href="https://github.com/ALAYA1803/back-spliteasy" target="_blank" rel="noopener">Backend ↗</a><a href="https://github.com/ALAYA1803/front-splieasy" target="_blank" rel="noopener">Web ↗</a><a href="https://github.com/ALAYA1803/Front-Mobile-SPLITEASY" target="_blank" rel="noopener">App ↗</a></p>
+      </aside>
+    </div>
+    <div class="w-gallery"><img src="img/spliteasy-api.jpg" alt="Swagger de la API de Split Easy" width="1600" height="900" loading="lazy" /></div>
+  </template>
+
+  <template id="p-prezto">
+    <figure class="w-hero"><img src="img/prezto.jpg" alt="Logo de Prezto" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text">
+        <p class="w-kicker">2026 — en desarrollo · Fundador, PM y Full-Stack</p>
+        <h3>Prezto</h3>
+        <p><b>Idea.</b> Herramientas que pasan meses guardadas, y personas que las necesitan por un día. Prezto las conecta con pagos en garantía (escrow) y un puntaje de confianza.</p>
+        <p><b>Lo que hago.</b> App Android en Kotlin con Jetpack Compose, Hilt y Clean Architecture + DDD. Backend en Spring Boot 3.5 con Kotlin, PostgreSQL 16 con PostGIS para buscar por cercanía y una restricción que impide reservar la misma herramienta dos veces. Todas las reglas (cotización, garantía, TrustScore) se imponen en el servidor.</p>
+      </div>
+      <aside class="w-meta">
+        <dl><dt>Stack</dt><dd>Kotlin · Jetpack Compose · Hilt · Spring Boot 3.5 · PostgreSQL · PostGIS · Flyway · Docker</dd></dl>
+        <p class="w-links"><a href="https://github.com/ALAYA1803/prezto-app" target="_blank" rel="noopener">App ↗</a><a href="https://github.com/ALAYA1803/prezto-back" target="_blank" rel="noopener">Backend ↗</a></p>
+      </aside>
+    </div>
+  </template>
+
+  <template id="p-novacode">
+    <figure class="w-hero"><img src="img/novacode.jpg" alt="Landing de NovaCode" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text"><p class="w-kicker">Landing</p><h3>NovaCode</h3><p>Landing para una consultora de software End-to-End: servicios, metodología y un configurador de arquitectura para pedir una propuesta.</p></div>
+      <aside class="w-meta"><dl><dt>Stack</dt><dd>React · Vite · TypeScript · Tailwind · GitHub Pages</dd></dl><p class="w-links"><a href="https://github.com/ALAYA1803/NovaCode-landing" target="_blank" rel="noopener">Repositorio ↗</a></p></aside>
+    </div>
+  </template>
+
+  <template id="p-greeni">
+    <figure class="w-hero"><img src="img/greeni.jpg" alt="Landing de Greeni" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text"><p class="w-kicker">2025 · UX y landing</p><h3>Greeni</h3><p>Landing, prototipos móviles y artefactos UX para una startup de cuidado de plantas: diagnóstico, guías de cultivo y comunidad.</p></div>
+      <aside class="w-meta"><dl><dt>Stack</dt><dd>HTML · CSS · JavaScript</dd></dl><p class="w-links"><a href="https://github.com/ALAYA1803/upc-pre-202501-si385-1775-Greeni" target="_blank" rel="noopener">Repositorio ↗</a></p></aside>
+    </div>
+  </template>
+
+  <template id="p-meca-paws">
+    <figure class="w-hero"><img src="img/meca-paws.jpg" alt="Meca Paws" width="1440" height="900" /></figure>
+    <div class="w-cols">
+      <div class="w-text"><p class="w-kicker">Proyecto personal</p><h3>Meca Paws</h3><p>Pega un enlace de YouTube y escribe la letra de la canción mientras suena; si te equivocas de tecla, no avanza. Busca letras sincronizadas en LRCLIB y acepta playlists.</p></div>
+      <aside class="w-meta"><dl><dt>Stack</dt><dd>JavaScript · YouTube IFrame API · LRCLIB</dd></dl><p class="w-links"><a href="https://github.com/ALAYA1803/Meca-Paws" target="_blank" rel="noopener">Repositorio ↗</a></p></aside>
+    </div>
+  </template>
+
+  <script src="js/main.js" defer></script>
+  <!-- La escena 3D se carga al final, sin bloquear el contenido -->
+  <script src="js/scene.js" defer></script>
+</body>
+</html>

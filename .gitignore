@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------
+#  Portafolio · Rodrigo Alaya
+#  Solo se sube lo que la web necesita. Lo demás se queda en la PC.
+# ---------------------------------------------------------------
+
+# Herramientas locales de diseño y de Claude (incluye configuración personal)
+.claude/
+.impeccable/
+node_modules/
+
+# Archivos de trabajo de Blender y renders de prueba
+*.blend
+*.blend1
+assets/models/tripo-vistas/
+assets/models/*_color.png
+assets/models/*_rugosidad.png
+
+# Versiones viejas del logo (la web usa assets/LOGOS)
+img/logo/
+
+# CV con foto (la web enlaza el CV sin foto)
+refrencias/CV_Rodrigo-Alaya foto.pdf
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
