@@ -398,7 +398,7 @@
   // bloquea fetch, así que cargamos la copia en base64.
   function loadGLB() {
     if (location.protocol.startsWith("http")) {
-      return fetch("assets/models/rodrigo-final.glb").then((r) => r.arrayBuffer());
+      return fetch("assets/models/rodri-3d-web.glb").then((r) => r.arrayBuffer());
     }
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");

@@ -29,3 +29,6 @@ desktop.ini
 
 # Fuente del CV (HTML para regenerar los PDF de refrencias/)
 src/cv/
+
+# Modelo original sin optimizar (36 MB); la web usa assets/models/rodri-3d-web.glb
+assets/models/rodri-3d.glb
